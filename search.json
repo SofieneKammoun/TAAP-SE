@@ -2,9 +2,9 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Modeling strategies for speech enhancement in the latent space of a neural audio codec",
+    "title": "Test-time adaptation for speech enhancement with an autoregressive speech prior",
     "section": "",
-    "text": "Neural audio codecs (NACs) provide compact latent speech representations in the form of sequences of continuous vectors or discrete tokens. In this work, we investigate how these two types of speech representations compare when used as training targets for supervised speech enhancement. We consider both autoregressive and non-autoregressive speech enhancement models based on the Conformer architecture, as well as a simple baseline where the NAC encoder is simply fine-tuned for speech enhancement. Our experiments reveal three key findings: predicting continuous latent representations consistently outperforms discrete token prediction; autoregressive models achieve higher quality but at the expense of intelligibility and efficiency, making non-autoregressive models more attractive in practice; and encoder fine-tuning yields the strongest enhancement metrics overall, though at the cost of degraded codec reconstruction.\n\n\nSpeech enhancement, neural audio codec, autoregressive modeling, latent representations, discrete tokens.\n\n 🚧 View Code on GitHub 🚧 \n\n\n 🚧 Read Paper on arXiv 🚧"
+    "text": "Test-time adaptation (TTA) offers a promising direction for improving speech enhancement models under mismatched acoustic conditions, without requiring access to labeled target data. In this work, we propose a single-utterance TTA method that regularizes a pretrained speech enhancement model using an autoregressive prior trained on clean speech latent representations extracted from a neural audio codec. Adaptation is performed by minimizing the Kullback-Leibler divergence between the enhanced speech distribution and the clean speech prior. Experiments across multiple noisy speech datasets show consistent improvements in speech quality, particularly under training-testing noise mismatch conditions. Code and audio examples are available online.\n\n\nSpeech enhancement, test-time adaptation, neural audio codec, autoregressive model\n\n 🚧 View Code on GitHub 🚧 \n\n\n 🚧 Read Paper on arXiv 🚧"
   },
   {
     "objectID": "index.html#models",
@@ -12,5 +12,12 @@
     "title": "Modeling strategies for speech enhancement in the latent space of a neural audio codec",
     "section": "Models",
     "text": "Models\n\n\n\n\n\n\n\nThis figure illustrates the four speech enhancement variants explored in our study, organized along two main axes: representation type (discrete tokens vs. continuous vectors) and modeling strategy (autoregressive vs. non-autoregressive). The top row shows models operating in the discrete latent space of the neural audio codec: D-AR (autoregressive) predicts clean speech tokens sequentially, while D-NAR (non-autoregressive) predicts them in parallel. The bottom row shows their continuous-space counterparts. For detailed descriptions of each model and additional variants, please refer to the paper."
+  },
+  {
+    "objectID": "index.html#audio",
+    "href": "index.html#audio",
+    "title": "Test-time adaptation for speech enhancement with an autoregressive speech prior",
+    "section": "Audio",
+    "text": "Audio"
   }
 ]
