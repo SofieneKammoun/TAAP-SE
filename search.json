@@ -19,5 +19,12 @@
     "title": "Test-time adaptation for speech enhancement with an autoregressive speech prior",
     "section": "Audio",
     "text": "Audio"
+  },
+  {
+    "objectID": "index.html#audio-examples",
+    "href": "index.html#audio-examples",
+    "title": "Test-time adaptation for speech enhancement with an autoregressive speech prior",
+    "section": "Audio Examples",
+    "text": "Audio Examples\n\nProgressive Test-Time Adaptation (30 steps)\n\n\nSpectrogram evolution\n\n\n\n\nSelect adaptation step:"
   }
 ]

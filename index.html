@@ -114,7 +114,11 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
-  <li><a href="#audio" id="toc-audio" class="nav-link" data-scroll-target="#audio">Audio</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"></a></li>
+  <li><a href="#audio-examples" id="toc-audio-examples" class="nav-link" data-scroll-target="#audio-examples">Audio Examples</a>
+  <ul class="collapse">
+  <li><a href="#progressive-test-time-adaptation-30-steps" id="toc-progressive-test-time-adaptation-30-steps" class="nav-link" data-scroll-target="#progressive-test-time-adaptation-30-steps">Progressive Test-Time Adaptation (30 steps)</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -197,10 +201,59 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </section>
 </section>
-<section id="audio" class="level2">
-<h2 class="anchored" data-anchor-id="audio">Audio</h2>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section"></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Figure.svg" class="nostretch img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</section>
+<section id="audio-examples" class="level2">
+<h2 class="anchored" data-anchor-id="audio-examples">Audio Examples</h2>
+<section id="progressive-test-time-adaptation-30-steps" class="level3">
+<h3 class="anchored" data-anchor-id="progressive-test-time-adaptation-30-steps">Progressive Test-Time Adaptation (30 steps)</h3>
+<div style="text-align: center;">
+<h3 class="anchored">
+Spectrogram evolution
+</h3>
+<p><img src="animation.gif" style="max-width: 120%; max-height: 400px; margin-bottom: 20px;"></p>
+</div>
+<div style="text-align: center; margin-top: 20px;">
+<p><label for="stepSelect"><b>Select adaptation step:</b></label> <select id="stepSelect"></select></p>
+</div>
+<div style="text-align: center; margin-top: 20px;">
+<p><audio id="stepAudio" controls="" style="width: 80%;"></audio></p>
+</div>
+<script>
+  const stepSelect = document.getElementById("stepSelect");
+  const stepAudio = document.getElementById("stepAudio");
+
+  const basePath = "AUDIO/First";
+
+  // Populate steps 00 → 29
+  for (let i = 0; i < 30; i++) {
+    let step = String(i).padStart(2, "0");
+    let option = document.createElement("option");
+    option.value = step;
+    option.text = `Step ${step}`;
+    stepSelect.appendChild(option);
+  }
+
+  function loadStep(step) {
+    stepAudio.src = `${basePath}/Enhanced_Out_of_distribution_${step}.wav`;
+  }
+
+  // Default
+  loadStep("00");
+
+  stepSelect.addEventListener("change", (e) => {
+    loadStep(e.target.value);
+  });
+</script>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
