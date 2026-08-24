@@ -119,6 +119,7 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#progressive-test-time-adaptation-30-steps" id="toc-progressive-test-time-adaptation-30-steps" class="nav-link" data-scroll-target="#progressive-test-time-adaptation-30-steps">Progressive Test-Time Adaptation (30 steps)</a></li>
   </ul></li>
+  <li><a href="#dns-challenge-audio-examples" id="toc-dns-challenge-audio-examples" class="nav-link" data-scroll-target="#dns-challenge-audio-examples">DNS Challenge Audio Examples</a></li>
   </ul>
 </nav>
     </div>
@@ -189,7 +190,7 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="abstract" class="level3">
 <h3 class="anchored" data-anchor-id="abstract">Abstract</h3>
-<p>Test-time adaptation (TTA) offers a promising direction for improving speech enhancement models under mismatched acoustic conditions, without requiring access to labeled target data. In this work,we introduce <strong>TAAP</strong> (<strong>T</strong>est-time <strong>A</strong>daptation based on an <strong>A</strong>utoregressive speech <strong>P</strong>rior for <strong>s</strong>peech <strong>e</strong>nhancement), a single-utterance TTA method that regularizes a pretrained speech enhancement model using an autoregressive prior trained on clean speech latent representations extracted from a neural audio codec. Adaptation is performed by minimizing the Kullback-Leibler divergence between the enhanced speech distribution and the clean speech prior. Experiments across multiple noisy speech datasets show consistent improvements in speech quality, particularly under training-testing noise mismatch conditions. Code and audio examples are available online.</p>
+<p>Test-time adaptation (TTA) offers a promising direction for improving speech enhancement models under mismatched acoustic conditions, without requiring access to labeled target data. In this work, we propose a single-utterance TTA method that regularizes a pretrained speech enhancement model using an autoregressive prior trained on clean speech latent representations extracted from a neural audio codec. Adaptation is performed by minimizing the Kullback-Leibler divergence between the enhanced speech distribution and the clean speech prior. Experiments across multiple noisy speech datasets show consistent improvements in speech quality, particularly under training-testing noise mismatch conditions. Code and audio examples are available online.</p>
 <section id="keywords" class="level4">
 <h4 class="anchored" data-anchor-id="keywords">Keywords</h4>
 <p>Speech enhancement, test-time adaptation, neural audio codec, autoregressive model</p>
@@ -211,6 +212,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="audio-examples" class="level2">
 <h2 class="anchored" data-anchor-id="audio-examples">Audio Examples</h2>
+<p>This example illustrates the behavior of the proposed method : <strong>TAAP</strong> (<strong>T</strong>est-time <strong>A</strong>daptation based on an <strong>A</strong>utoregressive speech <strong>P</strong>rior for <strong>s</strong>peech <strong>e</strong>nhancement),</p>
 <section id="progressive-test-time-adaptation-30-steps" class="level3">
 <h3 class="anchored" data-anchor-id="progressive-test-time-adaptation-30-steps">Progressive Test-Time Adaptation (30 steps)</h3>
 <div style="text-align: center;">
@@ -229,7 +231,7 @@ Spectrogram evolution
   const stepSelect = document.getElementById("stepSelect");
   const stepAudio = document.getElementById("stepAudio");
 
-  const basePath = "AUDIO/First";
+  const basePath = "AUDIO";
 
   // Populate steps 00 → 29
   for (let i = 0; i < 30; i++) {
@@ -241,7 +243,7 @@ Spectrogram evolution
   }
 
   function loadStep(step) {
-    stepAudio.src = `${basePath}/Enhanced_Out_of_distribution_${step}.wav`;
+    stepAudio.src = `${basePath}/First/Enhanced_Out_of_distribution_${step}.wav`;
   }
 
   // Default
@@ -251,9 +253,192 @@ Spectrogram evolution
     loadStep(e.target.value);
   });
 </script>
-
-
 </section>
+</section>
+<section id="dns-challenge-audio-examples" class="level2">
+<h2 class="anchored" data-anchor-id="dns-challenge-audio-examples">DNS Challenge Audio Examples</h2>
+<p>The following examples illustrate the behavior of the proposed TAAP adaptation strategy on recordings from the DNS Challenge dataset.</p>
+<p>For each example, we provide:</p>
+<ul>
+<li><strong>Noisy input</strong>: original recording.</li>
+<li><strong>Baseline enhancement (step 0)</strong>: output of the pretrained enhancement model before adaptation.</li>
+<li><strong>Oracle SIG step</strong>: adaptation step maximizing speech quality (SIG).</li>
+<li><strong>Oracle BAK step</strong>: adaptation step maximizing background-noise quality (BAK).</li>
+<li><strong>Predicted step</strong>: adaptation step estimated automatically using the logistic regression model described in the paper.</li>
+</ul>
+<p>The examples are organized into three categories: 1. Cases where TAAP provides a clear improvement. 2. Cases where the baseline model is already strong and adaptation provides only marginal gains. 3. Failure cases where adaptation is not beneficial.</p>
+<div id="dnsExamples">
+
+</div>
+<script>
+
+const categories = [
+
+{
+  title: "✅ Good Examples",
+  description:
+    "Examples where the proposed test-time adaptation noticeably improves the enhanced speech quality compared to the baseline model.",
+
+  examples: [
+
+  {
+    file: "A1N3YG2X9SO4PN_M_Breathing_Near_Regular_SP_Mobile_Primary",
+    sig: 6,
+    bak: 18,
+    pred: 12
+  },
+
+  {
+    file: "A1N3YG2X9SO4PN_M_Chips_Near_Regular_SP_Mobile_Primary",
+    sig: 12,
+    bak: 18,
+    pred: 14
+  },
+
+  {
+    file: "A1N3YG2X9SO4PN_M_Clatter_Near_Regular_SP_Mobile_Primary",
+    sig: 20,
+    bak: 20,
+    pred: 14
+  },
+
+  {
+    file: "A3HNEYFOIJWPH1_M_Water_Near_Regular_SP_Mobile_Primary",
+    sig: 16,
+    bak: 20,
+    pred: 16
+  }
+
+  ]
+},
+
+{
+  title: "➖ Marginal Improvement Examples",
+  description:
+    "Examples where the baseline enhancement model already performs well and adaptation brings only limited benefit.",
+
+  examples: [
+
+  {
+    file: "A3IOAOY6RR12YN_M_Creaky_Near_Regular_SP_Mobile_Primary",
+    sig: 10,
+    bak: 16,
+    pred: 12
+  },
+
+  {
+    file: "A3MLUEOP3CCLXL_M_Dog_Near_Regular_SP_Mobile_Primary",
+    sig: 12,
+    bak: 6,
+    pred: 12
+  }
+
+  ]
+},
+
+{
+  title: "❌ Failure Cases",
+  description:
+    "Examples where the baseline enhancement model fails to remove background noise and the adaptation method fails to recover the clean speech",
+
+  examples: [
+
+  {
+    file: "A3A9NHZWTB5EKH_F_Chips_Near_Regular_SP_Desk_Neighbor",
+    sig: 8,
+    bak: 20,
+    pred: 16
+  },
+
+  {
+    file: "A1SSXUV24L42LQ_M_Chips_Near_Regular_SP_Desk_Neighbor",
+    sig: 8,
+    bak: 16,
+    pred: 16
+  },
+
+  {
+    file: "A3MLUEOP3CCLXL_M_AirCon_Near_Regular_SP_Mobile_Neighbor",
+    sig: 8,
+    bak: 8,
+    pred: 12
+  }
+
+  ]
+}
+
+];
+
+
+const container = document.getElementById("dnsExamples");
+
+function audioBlock(title, filePath) {
+  return `
+    <div style="margin-bottom:15px;">
+      <b>${title}</b><br>
+      <audio controls src="${filePath}"> </audio> </div>
+  `;
+}
+
+let html = "";
+
+categories.forEach(category => {
+
+  html += `
+    <h3 style="margin-top:50px;">${category.title}</h3>
+    <p>${category.description}</p>
+  `;
+
+  category.examples.forEach(example => {
+
+    const folder = `${basePath}/DNS/${example.file}`;
+
+    html += `
+      <div style="
+        border:1px solid #ddd;
+        border-radius:10px;
+        padding:20px;
+        margin-top:20px;
+        margin-bottom:25px;
+      ">
+
+     
+        ${audioBlock(
+          "Noisy Input",
+          `${folder}/noisy.wav`
+        )}
+
+        ${audioBlock(
+          "Baseline Enhancement (Step 0)",
+          `${folder}/_Enhanced_00.wav`
+        )}
+
+        ${audioBlock(
+          `Oracle SIG Step (${String(example.sig).padStart(2,"0")})`,
+          `${folder}/_Enhanced_${String(example.sig).padStart(2,"0")}.wav`
+        )}
+
+        ${audioBlock(
+          `Oracle BAK Step (${String(example.bak).padStart(2,"0")})`,
+          `${folder}/_Enhanced_${String(example.bak).padStart(2,"0")}.wav`
+        )}
+
+        ${audioBlock(
+          `Predicted Step (${String(example.pred).padStart(2,"0")})`,
+          `${folder}/_Enhanced_${String(example.pred).padStart(2,"0")}.wav`
+        )}
+
+      </div>
+    `;
+  });
+
+});
+
+container.innerHTML = html;
+
+</script>
+
+
 </section>
 
 </main> <!-- /main -->

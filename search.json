@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Test-time adaptation for speech enhancement with an autoregressive speech prior",
     "section": "",
-    "text": "Test-time adaptation (TTA) offers a promising direction for improving speech enhancement models under mismatched acoustic conditions, without requiring access to labeled target data. In this work,we introduce TAAP (Test-time Adaptation based on an Autoregressive speech Prior for speech enhancement), a single-utterance TTA method that regularizes a pretrained speech enhancement model using an autoregressive prior trained on clean speech latent representations extracted from a neural audio codec. Adaptation is performed by minimizing the Kullback-Leibler divergence between the enhanced speech distribution and the clean speech prior. Experiments across multiple noisy speech datasets show consistent improvements in speech quality, particularly under training-testing noise mismatch conditions. Code and audio examples are available online.\n\n\nSpeech enhancement, test-time adaptation, neural audio codec, autoregressive model\n\n 🚧 View Code on GitHub 🚧 \n\n\n 🚧 Read Paper on arXiv 🚧"
+    "text": "Test-time adaptation (TTA) offers a promising direction for improving speech enhancement models under mismatched acoustic conditions, without requiring access to labeled target data. In this work, we propose a single-utterance TTA method that regularizes a pretrained speech enhancement model using an autoregressive prior trained on clean speech latent representations extracted from a neural audio codec. Adaptation is performed by minimizing the Kullback-Leibler divergence between the enhanced speech distribution and the clean speech prior. Experiments across multiple noisy speech datasets show consistent improvements in speech quality, particularly under training-testing noise mismatch conditions. Code and audio examples are available online.\n\n\nSpeech enhancement, test-time adaptation, neural audio codec, autoregressive model\n\n 🚧 View Code on GitHub 🚧 \n\n\n 🚧 Read Paper on arXiv 🚧"
   },
   {
     "objectID": "index.html#models",
@@ -25,6 +25,13 @@
     "href": "index.html#audio-examples",
     "title": "Test-time adaptation for speech enhancement with an autoregressive speech prior",
     "section": "Audio Examples",
-    "text": "Audio Examples\n\nProgressive Test-Time Adaptation (30 steps)\n\n\nSpectrogram evolution\n\n\n\n\nSelect adaptation step:"
+    "text": "Audio Examples\nThis example illustrates the behavior of the proposed method : TAAP (Test-time Adaptation based on an Autoregressive speech Prior for speech enhancement),\n\nProgressive Test-Time Adaptation (30 steps)\n\n\nSpectrogram evolution\n\n\n\n\nSelect adaptation step:"
+  },
+  {
+    "objectID": "index.html#dns-challenge-audio-examples",
+    "href": "index.html#dns-challenge-audio-examples",
+    "title": "Test-time adaptation for speech enhancement with an autoregressive speech prior",
+    "section": "DNS Challenge Audio Examples",
+    "text": "DNS Challenge Audio Examples\nThe following examples illustrate the behavior of the proposed TAAP adaptation strategy on recordings from the DNS Challenge dataset.\nFor each example, we provide:\n\nNoisy input: original recording.\nBaseline enhancement (step 0): output of the pretrained enhancement model before adaptation.\nOracle SIG step: adaptation step maximizing speech quality (SIG).\nOracle BAK step: adaptation step maximizing background-noise quality (BAK).\nPredicted step: adaptation step estimated automatically using the logistic regression model described in the paper.\n\nThe examples are organized into three categories: 1. Cases where TAAP provides a clear improvement. 2. Cases where the baseline model is already strong and adaptation provides only marginal gains. 3. Failure cases where adaptation is not beneficial."
   }
 ]
