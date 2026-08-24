@@ -410,22 +410,22 @@ categories.forEach(category => {
 
         ${audioBlock(
           "Baseline Enhancement (Step 0)",
-          `${folder}/_Enhanced_00.wav`
+          `${folder}/Enhanced_00.wav`
         )}
 
         ${audioBlock(
           `Oracle SIG Step (${String(example.sig).padStart(2,"0")})`,
-          `${folder}/_Enhanced_${String(example.sig).padStart(2,"0")}.wav`
+          `${folder}/Enhanced_${String(example.sig).padStart(2,"0")}.wav`
         )}
 
         ${audioBlock(
           `Oracle BAK Step (${String(example.bak).padStart(2,"0")})`,
-          `${folder}/_Enhanced_${String(example.bak).padStart(2,"0")}.wav`
+          `${folder}/Enhanced_${String(example.bak).padStart(2,"0")}.wav`
         )}
 
         ${audioBlock(
           `Predicted Step (${String(example.pred).padStart(2,"0")})`,
-          `${folder}/_Enhanced_${String(example.pred).padStart(2,"0")}.wav`
+          `${folder}/Enhanced_${String(example.pred).padStart(2,"0")}.wav`
         )}
 
       </div>
